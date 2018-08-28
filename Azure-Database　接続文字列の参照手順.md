@@ -28,14 +28,14 @@ public Startup(IHostingEnvironment env)<br/>
 ## Modelを作成する
 appsettings.jsonの構造に合わせたモデルを作成する。
 
-**読み込むjsonファイル**<br/>
+**読み込むjsonファイル例**<br/>
 "ConnectionStrings": {<br/>
 　　"Database": "Database='XXXXX'; Data Source='XXXXXX'; User Id='XXXX'; Password='XXXX';"<br/>
 }<br/>
 
 <br/>
 
-**作成するモデルデータ**<br/>
+**作成するモデルデータ例**<br/>
 namespace TestProject.Models<br/>
 {<br/>
 　　public class AppSettingsModel<br/>
@@ -50,5 +50,37 @@ namespace TestProject.Models<br/>
 }<br/>
 
 <br/>
+
+## serviceに設定
+下記のようにserviceに設定する。
+
+public void ConfigureServices(IServiceCollection services)<br/>
+{<br/>
+　　services.AddMvc();<br/>
+　　services.Configure<Models.AppSettingsModel>(Configuration);<br/>
+}<br/>
+
+
+## Controllerで設定
+利用したいControllerにオプション設定を行う。
+
+private readonly Models.AppSettingsModel appSettings;<br/>
+public TestController(Microsoft.Extensions.Options.IOptions<Models.AppSettingsModel> optionAccessor)<br/>
+{<br/>
+　　this.appSettings = optionAccessor.Value;<br/>
+}<br/>
+
+## 利用する
+上記のController内の利用したいメソッドで下記のように呼び出せば、接続文字列を取得できる。<br/>
+<br/>
+string constr = this.appSettings.ConnectionStrings.Database;<br/>
+<br/>
+
+<br/>
+Azureへ発行している場合、**Microsoft Azure ホーム>App Servive > 発行先のApp　－　アプリケーション設定　**内にある接続文字列の値を参照できる。
+
+
+
+
 
 
