@@ -71,7 +71,9 @@ public TestController(Microsoft.Extensions.Options.IOptions<Models.AppSettingsMo
 }<br/>
 
 ## 利用する
+
 上記のController内の利用したいメソッドで下記のように呼び出せば、接続文字列を取得できる。<br/>
+
 <br/>
 string constr = this.appSettings.ConnectionStrings.Database;<br/>
 <br/>
