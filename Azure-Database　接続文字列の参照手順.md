@@ -77,7 +77,7 @@ string constr = this.appSettings.ConnectionStrings.Database;<br/>
 <br/>
 
 <br/>
-Azureへ発行している場合、**Microsoft Azure ホーム>App Servive > 発行先のApp　－　アプリケーション設定** 内にある接続文字列の値を参照できる。
+Azureへ発行している場合、** Microsoft Azure ホーム>App Servive > 発行先のApp －アプリケーション設定 ** 内にある接続文字列の値を参照できる。
 
 
 
