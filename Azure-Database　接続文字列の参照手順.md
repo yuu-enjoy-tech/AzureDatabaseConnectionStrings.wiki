@@ -85,8 +85,13 @@ Azureへ発行している場合、<br/>
 <br/>
 内にある<b>接続文字列</b>の値を参照できる。
 
-接続文字列は、、、
-接続文字列名・・・接続文字列として参照する値。今回の例で言えば、appsettings.jsonのConnectionStrings以下にある「Database」を記載する
+接続文字列は、、、<br/>
+接続文字列名・・・接続文字列として参照する値。今回の例で言えば、appsettings.jsonのConnectionStrings以下にある「Database」を記載する<br/>
+値・・・接続文字列<br/>
+種類・・・扱うデータベースの種類<br/>
+<br/>
+、、、を設定する。
+
 
 
 
