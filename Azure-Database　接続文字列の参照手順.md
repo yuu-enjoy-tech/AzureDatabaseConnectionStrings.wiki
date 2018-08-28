@@ -11,3 +11,11 @@ public Startup(IHostingEnvironment env)<br/>
 <br/>
 　Configuration = builder.Build();<br/>
 }<br/>
+<br/>
+上記のコードを書くことで、実行環境に応じたファイルを読み込む。<br/>
+上記であれば、<br/>
+
+* ローカル・・・appsettings.json or appsettings.環境名.jsonのファイル
+* WebApp・・・AppSettings(この項目は環境変数になるらしい)
+
+を読み込む。
