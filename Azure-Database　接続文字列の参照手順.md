@@ -6,7 +6,8 @@ public Startup(IHostingEnvironment env)<br/>
 　var builder = new ConfigurationBuilder()<br/>
 　　　　　　　　　　　.SetBasePath(env.ContentRootPath)<br/>
 　　　　　　　　　　　.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)<br/>
-　　　　　　　　　　　.AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true).AddEnvironmentVariables();<br/>
+　　　　　　　　　　　.AddJsonFile($"appsettings.{env.EnvironmentName}.json",<br/>
+　　　　　　　　　　　　　　　　　　　optional: true).AddEnvironmentVariables();<br/>
 <br/>
 　Configuration = builder.Build();<br/>
 }<br/>
