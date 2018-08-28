@@ -1,10 +1,12 @@
-Startup.cs
->  public Startup(IHostingEnvironment env)
->         {
->             var builder = new ConfigurationBuilder()
->                 .SetBasePath(env.ContentRootPath)
->                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
->                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true).AddEnvironmentVariables();
+Startup.csに読み込むJsonファイルについて設定を行う。
 
->             Configuration = builder.Build();
->         }
+**Startup.cs**<br/>
+public Startup(IHostingEnvironment env)<br/>
+{<br/>
+　var builder = new ConfigurationBuilder()<br/>
+　　　　　　　　　　　.SetBasePath(env.ContentRootPath)<br/>
+　　　　　　　　　　　.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)<br/>
+　　　　　　　　　　　.AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true).AddEnvironmentVariables();<br/>
+<br/>
+　Configuration = builder.Build();<br/>
+}<br/>
